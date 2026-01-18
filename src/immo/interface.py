@@ -9,6 +9,7 @@ from fastapi import Depends, FastAPI, Request, status
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from starlette.exceptions import HTTPException as StarletteHTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from immo.config import settings
@@ -73,13 +74,30 @@ app.mount("/static", StaticFiles(directory=str(APP_DIR / "static")), name="stati
 # Templates Jinja2 pour le rendu HTML
 templates = Jinja2Templates(directory=str(APP_DIR / "templates"))
 
+
+@app.exception_handler(404)
+async def custom_404_handler(request: Request, exc: StarletteHTTPException):
+    """Gestionnaire personnalisé pour les erreurs 404."""
+    return templates.TemplateResponse(
+        "404.html",
+        {
+            "request": request,
+            "app_name": APP_NAME,
+            "year": 2025,
+        },
+        status_code=404,
+    )
+
+
 # Inclusion des routeurs
 app.include_router(utils_router, prefix="/api/utils", tags=["Utilités"])
 app.include_router(users_router, prefix="/api/users", tags=["Utilisateurs"])
 app.include_router(admin_router, prefix="/api/admin", tags=["Administration"])
 app.include_router(projects_router, prefix="/api/projects", tags=["Projets"])
 app.include_router(services_router, prefix="/api/services", tags=["Services"])
-app.include_router(subscriptions_router, prefix="/api/subscriptions", tags=["Abonnements"])
+app.include_router(
+    subscriptions_router, prefix="/api/subscriptions", tags=["Abonnements"]
+)
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -102,15 +120,18 @@ async def read_root(request: Request, db: AsyncSession = Depends(get_db)):
 async def login(request: Request):
     return templates.TemplateResponse("login.html", {"request": request})
 
+
 # Route pour la page d'inscription
 @app.get("/register")
 async def register(request: Request):
     return templates.TemplateResponse("register.html", {"request": request})
 
+
 # Route pour souscrire à un abonnement
 @app.get("/subscribe")
 async def subscribe(request: Request):
     return templates.TemplateResponse("subscribe.html", {"request": request})
+
 
 # Route pour gérer les abonnements
 @app.get("/my-subscription", response_class=HTMLResponse)
@@ -122,9 +143,9 @@ async def manage_subscription(request: Request):
         "username": "demo_user",
         "email": "demo@example.com",
         "first_name": "Demo",
-        "last_name": "User"
+        "last_name": "User",
     }
-    
+
     # Mock data for user's subscription
     subscription = {
         "plan_name": "Standard",
@@ -137,9 +158,9 @@ async def manage_subscription(request: Request):
         "next_billing_date": "2025-04-15",
         "start_date": "2025-03-15",
         "payment_method": "Visa ending in 1234",
-        "auto_renew": True
+        "auto_renew": True,
     }
-    
+
     # Mock data for invoices
     invoices = [
         {
@@ -150,7 +171,7 @@ async def manage_subscription(request: Request):
             "currency": "$",
             "status": "paid",
             "status_label": "Paid",
-            "pdf_url": "#"
+            "pdf_url": "#",
         },
         {
             "id": 2,
@@ -160,10 +181,10 @@ async def manage_subscription(request: Request):
             "currency": "$",
             "status": "paid",
             "status_label": "Paid",
-            "pdf_url": "#"
-        }
+            "pdf_url": "#",
+        },
     ]
-    
+
     # Mock data for payment methods
     payment_methods = [
         {
@@ -173,14 +194,9 @@ async def manage_subscription(request: Request):
             "last4": "1234",
             "exp_month": "12",
             "exp_year": "2026",
-            "is_default": True
+            "is_default": True,
         },
-        {
-            "id": 2,
-            "type": "paypal",
-            "email": "demo@example.com",
-            "is_default": False
-        }
+        {"id": 2, "type": "paypal", "email": "demo@example.com", "is_default": False},
     ]
 
     return templates.TemplateResponse(
@@ -196,6 +212,7 @@ async def manage_subscription(request: Request):
             "year": 2025,
         },
     )
+
 
 # Route pour la page de profil utilisateur
 @app.get("/profile", response_class=HTMLResponse)
@@ -214,7 +231,7 @@ async def user_profile(request: Request):
         "next_billing_date": "15/04/2025",
         "start_date": "15/03/2025",
         "payment_method": "Visa ending in 1234",
-        "auto_renew": True
+        "auto_renew": True,
     }
 
     notification_settings = {
@@ -222,13 +239,13 @@ async def user_profile(request: Request):
         "push_notifications": True,
         "sms_notifications": False,
         "email_project_updates": True,
-        "email_newsletter": False
+        "email_newsletter": False,
     }
 
     privaty_settings = {
-        "profile_visibility": 'public',
+        "profile_visibility": "public",
         "allow_contact": True,
-        "allow_messages": True
+        "allow_messages": True,
     }
 
     user_data = {
@@ -248,7 +265,7 @@ async def user_profile(request: Request):
         "subscription": subscription,
         "notification_settings": notification_settings,
         "privacy_settings": privaty_settings,
-    }  
+    }
     return templates.TemplateResponse(
         "user_account.html",
         {
@@ -258,6 +275,7 @@ async def user_profile(request: Request):
             "year": 2025,
         },
     )
+
 
 # Route pour créer un projet
 @app.get("/create-project", response_class=HTMLResponse)
@@ -288,7 +306,7 @@ async def create_project(request: Request):
                 "id": 1,
                 "name": "Cameroun",
                 "code": "CM",
-            }
+            },
         },
         {
             "id": 2,
@@ -297,7 +315,7 @@ async def create_project(request: Request):
                 "id": 1,
                 "name": "Cameroun",
                 "code": "CM",
-            }
+            },
         },
         {
             "id": 3,
@@ -306,7 +324,7 @@ async def create_project(request: Request):
                 "id": 2,
                 "name": "France",
                 "code": "FR",
-            }
+            },
         },
         {
             "id": 4,
@@ -315,7 +333,7 @@ async def create_project(request: Request):
                 "id": 3,
                 "name": "Canada",
                 "code": "CA",
-            }
+            },
         },
         {
             "id": 5,
@@ -324,7 +342,7 @@ async def create_project(request: Request):
                 "id": 4,
                 "name": "Côte d'Ivoire",
                 "code": "CI",
-            }
+            },
         },
         {
             "id": 6,
@@ -333,7 +351,7 @@ async def create_project(request: Request):
                 "id": 5,
                 "name": "Bénin",
                 "code": "BJ",
-            }
+            },
         },
         {
             "id": 7,
@@ -342,34 +360,34 @@ async def create_project(request: Request):
                 "id": 6,
                 "name": "RDC",
                 "code": "CD",
-            }
-        }
+            },
+        },
     ]
 
     currencies = [
         {
-        "id": 1,
-        "name": "Dollar américain",
-        "symbol": "$",
-        "code": "USD",
+            "id": 1,
+            "name": "Dollar américain",
+            "symbol": "$",
+            "code": "USD",
         },
         {
-        "id": 2,
-        "name": "Euro",
-        "symbol": "€",
-        "code": "EUR",
+            "id": 2,
+            "name": "Euro",
+            "symbol": "€",
+            "code": "EUR",
         },
         {
-        "id": 3,
-        "name": "Franc CFA",
-        "symbol": "Fcfa",
-        "code": "XAF",
+            "id": 3,
+            "name": "Franc CFA",
+            "symbol": "Fcfa",
+            "code": "XAF",
         },
         {
-        "id": 4,
-        "name": "Dollar canadien",
-        "symbol": "$",
-        "code": "CAD",
+            "id": 4,
+            "name": "Dollar canadien",
+            "symbol": "$",
+            "code": "CAD",
         },
     ]
 
@@ -384,6 +402,7 @@ async def create_project(request: Request):
             "year": 2025,
         },
     )
+
 
 # Route pour créer une étape de projet
 @app.get("/add-step", response_class=HTMLResponse)
@@ -425,7 +444,7 @@ async def create_step(request: Request):
         "status": "active",
         "created_at": "15/03/2025",
         "completed_steps": 3,
-        "total_steps": 5
+        "total_steps": 5,
     }
 
     return templates.TemplateResponse(
@@ -438,6 +457,7 @@ async def create_step(request: Request):
             "year": 2025,
         },
     )
+
 
 # Route pour le tableau de bord
 @app.get("/dashboard")
@@ -454,7 +474,7 @@ async def dashboard(request: Request):
                 "location": "Paris",
                 "created_at": "15/03/2025",
                 "completed_steps": 3,
-                "total_steps": 5
+                "total_steps": 5,
             },
             {
                 "id": 2,
@@ -464,7 +484,7 @@ async def dashboard(request: Request):
                 "location": "Douala",
                 "created_at": "15/03/2025",
                 "completed_steps": 1,
-                "total_steps": 4
+                "total_steps": 4,
             },
             {
                 "id": 3,
@@ -474,12 +494,12 @@ async def dashboard(request: Request):
                 "location": "Montreal",
                 "created_at": "15/03/2025",
                 "completed_steps": 2,
-                "total_steps": 6
-            }
+                "total_steps": 6,
+            },
         ],
         "completed_steps": 3,
         "services": ["service1", "service2"],
-        "days_active": 15
+        "days_active": 15,
     }
 
     next_steps = [
@@ -494,7 +514,7 @@ async def dashboard(request: Request):
             "title": "Visite du terrain",
             "project_name": "Achat d'un terrain",
             "due_date": "20/04/2025",
-        }
+        },
     ]
 
     recommended_services = [
@@ -515,19 +535,22 @@ async def dashboard(request: Request):
             "icon": "fas fa-home",
             "name": "Marie Dupont",
             "category": "Agent immobilier",
-        }
+        },
     ]
-    
-    return templates.TemplateResponse("main.html", {
-        "request": request,
-        "user": user_data,
-        "projects": user_data["projects"],
-        "completed_steps": user_data["completed_steps"],
-        "services": user_data["services"],
-        "days_active": user_data["days_active"],
-        "next_steps": next_steps,
-        "recommended_services": recommended_services,
-    })
+
+    return templates.TemplateResponse(
+        "main.html",
+        {
+            "request": request,
+            "user": user_data,
+            "projects": user_data["projects"],
+            "completed_steps": user_data["completed_steps"],
+            "services": user_data["services"],
+            "days_active": user_data["days_active"],
+            "next_steps": next_steps,
+            "recommended_services": recommended_services,
+        },
+    )
 
 
 @app.get("/health")
@@ -552,6 +575,10 @@ async def health_check(db: AsyncSession = Depends(get_db)):
         health_status["dependencies"]["database"] = f"unhealthy: {str(e)}"
 
     # Code de statut HTTP basé sur l'état de santé
-    status_code = status.HTTP_200_OK if health_status["status"] == "healthy" else status.HTTP_503_SERVICE_UNAVAILABLE
+    status_code = (
+        status.HTTP_200_OK
+        if health_status["status"] == "healthy"
+        else status.HTTP_503_SERVICE_UNAVAILABLE
+    )
 
     return health_status
