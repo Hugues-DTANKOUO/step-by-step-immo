@@ -1,0 +1,117 @@
+{% extends "layout.html" %}
+
+{% block title %}Page Non Trouvée - Step by Step Immo{% endblock %}
+
+{% block extra_css %}
+<style>
+    .error-page {
+        padding: 5rem 0;
+        text-align: center;
+        min-height: 60vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .error-card {
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 20px;
+        padding: 3rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+        backdrop-filter: blur(10px);
+        max-width: 600px;
+        width: 100%;
+        margin: 0 auto;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .error-code {
+        font-size: 8rem;
+        font-weight: 800;
+        line-height: 1;
+        background: linear-gradient(135deg, #4CAF50, #388E3C);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 1rem;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    .error-title {
+        font-size: 2rem;
+        font-weight: 600;
+        color: #1F2937;
+        margin-bottom: 1rem;
+    }
+
+    .error-message {
+        color: #6B7280;
+        font-size: 1.125rem;
+        margin-bottom: 2.5rem;
+        line-height: 1.6;
+    }
+
+    .error-illustration {
+        margin-bottom: 2rem;
+        font-size: 5rem;
+        color: #A5D6A7;
+        animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-20px);
+        }
+
+        100% {
+            transform: translateY(0px);
+        }
+    }
+
+    .btn-home {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 2rem;
+        background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+        color: white;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(76, 175, 80, 0.2);
+    }
+
+    .btn-home:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(76, 175, 80, 0.3);
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="error-page">
+    <div class="container">
+        <div class="error-card">
+            <div class="error-illustration">
+                <i class="fas fa-ghost"></i>
+            </div>
+            <h1 class="error-code">404</h1>
+            <h2 class="error-title">Page introuvable</h2>
+            <p class="error-message">
+                Oups ! La page que vous recherchez semble s'être volatilisée. <br>
+                Elle a peut-être été déplacée ou supprimée.
+            </p>
+            <a href="/" class="btn-home">
+                <i class="fas fa-home"></i>
+                Retour à l'accueil
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
