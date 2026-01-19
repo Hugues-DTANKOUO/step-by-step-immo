@@ -1,0 +1,150 @@
+{% extends "layout.html" %}
+
+{% block title %}Services - Step by Step Immo{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', path='css/services.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="services-hero">
+    <div class="container">
+        <h1 class="page-title">Nos Services</h1>
+        <p class="page-subtitle">Découvrez notre réseau de prestataires vérifiés pour accompagner chaque étape de votre
+            projet immobilier.</p>
+    </div>
+</section>
+
+<section class="services-categories">
+    <div class="container">
+        <div class="categories-grid">
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-drafting-compass"></i>
+                </div>
+                <h3>Architectes</h3>
+                <p>Plans, permis de construire et conception architecturale</p>
+                <span class="provider-count">12 prestataires</span>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-hard-hat"></i>
+                </div>
+                <h3>Entrepreneurs</h3>
+                <p>Construction, rénovation et travaux de finition</p>
+                <span class="provider-count">28 prestataires</span>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-gavel"></i>
+                </div>
+                <h3>Notaires</h3>
+                <p>Actes notariés, titres fonciers et transactions</p>
+                <span class="provider-count">8 prestataires</span>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <h3>Agents Immobiliers</h3>
+                <p>Recherche de terrains et propriétés</p>
+                <span class="provider-count">15 prestataires</span>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-coins"></i>
+                </div>
+                <h3>Conseillers Financiers</h3>
+                <p>Montages financiers et prêts immobiliers</p>
+                <span class="provider-count">6 prestataires</span>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <h3>Gestionnaires de Projet</h3>
+                <p>Suivi, coordination et contrôle qualité</p>
+                <span class="provider-count">10 prestataires</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="featured-providers">
+    <div class="container">
+        <h2 class="section-title">Prestataires Recommandés</h2>
+        <div class="providers-grid">
+            {% for provider in providers %}
+            <div class="provider-card">
+                <div class="provider-header">
+                    <img src="{{ url_for('static', path='images/landing-page/' + provider.image) }}"
+                        alt="{{ provider.name }}" class="provider-avatar">
+                    <div class="provider-badge" title="Vérifié">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </div>
+                <div class="provider-body">
+                    <h4 class="provider-name">{{ provider.name }}</h4>
+                    <p class="provider-category">{{ provider.category }}</p>
+                    <p class="provider-location"><i class="fas fa-map-marker-alt"></i> {{ provider.location }}</p>
+                    <div class="provider-rating">
+                        <span class="stars">
+                            {% for i in range(5) %}
+                            {% if i < provider.rating %} <i class="fas fa-star"></i>
+                                {% else %}
+                                <i class="far fa-star"></i>
+                                {% endif %}
+                                {% endfor %}
+                        </span>
+                        <span class="rating-count">({{ provider.reviews }} avis)</span>
+                    </div>
+                </div>
+                <div class="provider-footer">
+                    <a href="/contact" class="btn btn-outline btn-sm">Contacter</a>
+                    <a href="#" class="btn btn-primary btn-sm">Voir profil</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="become-provider">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Vous êtes un professionnel ?</h2>
+            <p>Rejoignez notre réseau de prestataires vérifiés et accédez à de nouveaux clients dans la diaspora
+                africaine.</p>
+            <a href="/contact" class="btn btn-primary btn-lg">Devenir prestataire</a>
+        </div>
+    </div>
+</section>
+
+<section class="how-it-works">
+    <div class="container">
+        <h2 class="section-title text-center">Comment ça fonctionne</h2>
+        <div class="steps-grid">
+            <div class="step-item">
+                <div class="step-number">1</div>
+                <h4>Parcourez les catégories</h4>
+                <p>Explorez notre répertoire de prestataires par catégorie de service.</p>
+            </div>
+            <div class="step-item">
+                <div class="step-number">2</div>
+                <h4>Consultez les profils</h4>
+                <p>Vérifiez les avis, qualifications et exemples de réalisations.</p>
+            </div>
+            <div class="step-item">
+                <div class="step-number">3</div>
+                <h4>Contactez directement</h4>
+                <p>Échangez avec le prestataire pour discuter de votre projet.</p>
+            </div>
+            <div class="step-item">
+                <div class="step-number">4</div>
+                <h4>Suivez votre projet</h4>
+                <p>Gérez la collaboration directement depuis votre tableau de bord.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
