@@ -530,6 +530,66 @@ async def dashboard(request: Request):
     })
 
 
+# Route pour la page de contact
+@app.get("/contact", response_class=HTMLResponse)
+async def contact(request: Request):
+    """Page de contact."""
+    return templates.TemplateResponse(
+        "contact.html",
+        {
+            "request": request,
+            "app_name": APP_NAME,
+            "year": 2025,
+        },
+    )
+
+
+# Route pour la page des services
+@app.get("/services", response_class=HTMLResponse)
+async def services(request: Request):
+    """Page des services et prestataires."""
+    # Mock data for service providers
+    providers = [
+        {
+            "id": 1,
+            "name": "Hugues Dtankouo",
+            "category": "Gestionnaire de projet",
+            "location": "Montreal, Canada",
+            "image": "hugues-dtankouo.png",
+            "rating": 5,
+            "reviews": 24,
+        },
+        {
+            "id": 2,
+            "name": "Jaures Kamte",
+            "category": "Architecte",
+            "location": "Yaoundé, Cameroun",
+            "image": "jaures-kamte.png",
+            "rating": 4,
+            "reviews": 18,
+        },
+        {
+            "id": 3,
+            "name": "Joseph Tchinda",
+            "category": "Agent Immobilier",
+            "location": "Montréal, Canada",
+            "image": "joseph-tchinda.png",
+            "rating": 5,
+            "reviews": 31,
+        },
+    ]
+
+    return templates.TemplateResponse(
+        "services.html",
+        {
+            "request": request,
+            "providers": providers,
+            "app_name": APP_NAME,
+            "year": 2025,
+        },
+    )
+
+
 @app.get("/health")
 async def health_check(db: AsyncSession = Depends(get_db)):
     """

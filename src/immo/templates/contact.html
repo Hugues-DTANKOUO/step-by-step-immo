@@ -1,0 +1,155 @@
+{% extends "layout.html" %}
+
+{% block title %}Contact - Step by Step Immo{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', path='css/contact.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="contact-hero">
+    <div class="container">
+        <h1 class="page-title">Contactez-nous</h1>
+        <p class="page-subtitle">Une question, une suggestion ou besoin d'aide ? Notre équipe est là pour vous
+            accompagner.</p>
+    </div>
+</section>
+
+<section class="contact-section">
+    <div class="container">
+        <div class="contact-grid">
+            <!-- Contact Form -->
+            <div class="contact-form-card">
+                <h2 class="form-title">Envoyez-nous un message</h2>
+                <form class="contact-form" id="contact-form" action="/api/utils/contact" method="post">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="first_name">Prénom <span class="required">*</span></label>
+                            <input type="text" id="first_name" name="first_name" placeholder="Votre prénom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="last_name">Nom <span class="required">*</span></label>
+                            <input type="text" id="last_name" name="last_name" placeholder="Votre nom" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email <span class="required">*</span></label>
+                        <div class="input-group">
+                            <span class="input-icon"><i class="fas fa-envelope"></i></span>
+                            <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Téléphone</label>
+                        <div class="input-group">
+                            <span class="input-icon"><i class="fas fa-phone"></i></span>
+                            <input type="tel" id="phone" name="phone" placeholder="+1 234 567 890">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Sujet <span class="required">*</span></label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Sélectionnez un sujet</option>
+                            <option value="general">Question générale</option>
+                            <option value="project">Aide sur un projet</option>
+                            <option value="subscription">Abonnement</option>
+                            <option value="partnership">Partenariat</option>
+                            <option value="bug">Signaler un problème</option>
+                            <option value="other">Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message <span class="required">*</span></label>
+                        <textarea id="message" name="message" rows="5" placeholder="Décrivez votre demande en détail..."
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg btn-block">
+                        <i class="fas fa-paper-plane"></i> Envoyer le message
+                    </button>
+                </form>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Adresse</h3>
+                    <p>Montreal, Quebec<br>Canada</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email</h3>
+                    <p><a href="mailto:contact@stepbystepimmo.com">contact@stepbystepimmo.com</a></p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3>Téléphone</h3>
+                    <p><a href="tel:+18195294795">+1 (819) 529-4795</a></p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Horaires</h3>
+                    <p>Lun - Ven: 9h - 18h<br>Sam - Dim: Fermé</p>
+                </div>
+
+                <div class="social-section">
+                    <h3>Suivez-nous</h3>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="faq-section">
+    <div class="container">
+        <h2 class="section-title text-center">Questions Fréquentes</h2>
+        <div class="faq-grid">
+            <div class="faq-item">
+                <h4><i class="fas fa-question-circle"></i> Comment créer un projet ?</h4>
+                <p>Inscrivez-vous gratuitement, puis cliquez sur "Créer un projet" depuis votre tableau de bord. Suivez
+                    les étapes pour définir votre projet immobilier.</p>
+            </div>
+            <div class="faq-item">
+                <h4><i class="fas fa-question-circle"></i> Quels pays sont couverts ?</h4>
+                <p>Nous couvrons actuellement le Cameroun et le Canada, avec des plans d'expansion vers d'autres pays
+                    africains.</p>
+            </div>
+            <div class="faq-item">
+                <h4><i class="fas fa-question-circle"></i> Comment trouver un prestataire ?</h4>
+                <p>Accédez à la page Services pour parcourir notre répertoire de prestataires vérifiés et les contacter
+                    directement.</p>
+            </div>
+            <div class="faq-item">
+                <h4><i class="fas fa-question-circle"></i> L'inscription est-elle gratuite ?</h4>
+                <p>Oui, l'inscription de base est gratuite. Des plans premium sont disponibles pour des fonctionnalités
+                    avancées.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js_body %}
+<script>
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        // TODO: Implement form submission via API
+        alert('Merci pour votre message ! Nous vous répondrons dans les plus brefs délais.');
+        this.reset();
+    });
+</script>
+{% endblock %}
